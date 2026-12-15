@@ -1,0 +1,25 @@
+# terraform
+.terraform/
+
+# state
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# tfvars (has my email)
+*.tfvars
+
+# backend config
+backend.hcl
+
+# access key csv
+*.csv
+
+# mac / logs
+.DS_Store
+crash.log
+crash.*.log
+
+# screenshots (show the account id)
+screenshots/
+

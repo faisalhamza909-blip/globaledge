@@ -1,0 +1,6 @@
+# copy to backend.hcl and put in the bucket name from the bootstrap output
+bucket       = "globaledge-tfstate-XXXXXXXXXXXX"
+key          = "globaledge/terraform.tfstate"
+region       = "eu-north-1"
+encrypt      = true
+use_lockfile = true
