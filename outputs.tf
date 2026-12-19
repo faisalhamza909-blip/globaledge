@@ -7,3 +7,13 @@ output "private_subnet_ids" {
   description = "IDs of the private subnets (one per AZ)"
   value       = module.network.private_subnet_ids
 }
+
+output "alb_dns_name" {
+  description = "Internal DNS name of the ALB (not reachable from the internet)"
+  value       = module.compute.alb_dns_name
+}
+
+output "asg_name" {
+  description = "Name of the Auto Scaling Group"
+  value       = module.compute.asg_name
+}

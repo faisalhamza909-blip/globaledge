@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+
+# install nginx and write a small status page
+dnf install -y nginx
+
+# IMDSv2 token, then read instance id / AZ / region
+TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+INSTANCE_ID=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/instance-id")
+AZ=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/placement/availability-zone")
+
+cat > /usr/share/nginx/html/index.html <<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${project_name}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Hello world from ${project_name}</h1>
+    <p>Served by instance <strong>$INSTANCE_ID</strong></p>
+    <p>in Availability Zone <strong>$AZ</strong></p>
+  </main>
+</body>
+</html>
+HTML
+
+systemctl enable --now nginx
