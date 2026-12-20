@@ -11,20 +11,40 @@ INSTANCE_ID=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
   "http://169.254.169.254/latest/meta-data/instance-id")
 AZ=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
   "http://169.254.169.254/latest/meta-data/placement/availability-zone")
+REGION=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/placement/region")
 
 cat > /usr/share/nginx/html/index.html <<HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>${project_name}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${project_name} status</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main>
+  <main class="card">
     <h1>Hello world from ${project_name}</h1>
-    <p>Served by instance <strong>$INSTANCE_ID</strong></p>
-    <p>in Availability Zone <strong>$AZ</strong></p>
+    <p class="subtitle">Status page &ndash; served live by one of the web instances</p>
+
+    <table class="facts">
+      <tr><th>Instance ID</th><td><code>$INSTANCE_ID</code></td></tr>
+      <tr><th>Availability Zone</th><td><code>$AZ</code></td></tr>
+      <tr><th>Region</th><td><code>$REGION</code></td></tr>
+    </table>
+
+    <p class="path" aria-label="Request path">
+      <span>Visitor</span> &rarr; <span>CloudFront</span> &rarr; <span>VPC origin</span>
+      &rarr; <span>internal ALB</span> &rarr; <span>this EC2 instance</span>
+    </p>
+
+    <p class="hint">Reload the page: the instance ID and AZ change as the load balancer spreads requests.</p>
+
+    <footer class="repo">
+      <img class="qr" src="/static/qr-github.svg" alt="QR code linking to the GitHub repository" width="140" height="140">
+      <p><a href="https://github.com/faisalhamza909-blip/globaledge">github.com/faisalhamza909-blip/globaledge</a></p>
+    </footer>
   </main>
 </body>
 </html>

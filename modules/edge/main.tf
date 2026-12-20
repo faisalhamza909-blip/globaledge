@@ -1,9 +1,27 @@
 locals {
-  site_files = {
-    "index.html"       = { source = "${var.site_dir}/maintenance/index.html", type = "text/html; charset=utf-8" }
-    "static/style.css" = { source = "${var.site_dir}/static/style.css", type = "text/css; charset=utf-8" }
-    "static/logo.svg"  = { source = "${var.site_dir}/static/logo.svg", type = "image/svg+xml" }
+  mime_types = {
+    css  = "text/css; charset=utf-8"
+    html = "text/html; charset=utf-8"
+    svg  = "image/svg+xml"
+    png  = "image/png"
+    jpg  = "image/jpeg"
+    ico  = "image/x-icon"
   }
+
+  # upload everything in site/static
+  static_files = {
+    for f in fileset("${var.site_dir}/static", "**") :
+    "static/${f}" => {
+      source = "${var.site_dir}/static/${f}"
+      type   = lookup(local.mime_types, lower(regex("[^.]+$", f)), "application/octet-stream")
+    }
+    if !startswith(basename(f), ".")
+  }
+
+  site_files = merge(
+    { "index.html" = { source = "${var.site_dir}/maintenance/index.html", type = local.mime_types.html } },
+    local.static_files,
+  )
 
   alb_origin_id   = "alb-vpc-origin"
   s3_origin_id    = "s3-static"
