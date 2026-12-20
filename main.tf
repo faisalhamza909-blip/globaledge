@@ -39,3 +39,14 @@ module "compute" {
   private_subnet_ids = module.network.private_subnet_ids
   s3_prefix_list_id  = module.network.s3_prefix_list_id
 }
+
+module "edge" {
+  source = "./modules/edge"
+
+  name                  = var.name
+  vpc_id                = module.network.vpc_id
+  alb_arn               = module.compute.alb_arn
+  alb_dns_name          = module.compute.alb_dns_name
+  alb_security_group_id = module.compute.alb_security_group_id
+  site_dir              = "${path.root}/site"
+}

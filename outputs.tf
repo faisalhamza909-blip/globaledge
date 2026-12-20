@@ -17,3 +17,13 @@ output "asg_name" {
   description = "Name of the Auto Scaling Group"
   value       = module.compute.asg_name
 }
+
+output "cloudfront_url" {
+  description = "Public HTTPS URL of the site"
+  value       = module.edge.cloudfront_url
+}
+
+output "static_bucket_name" {
+  description = "Private S3 bucket with static assets and the maintenance page"
+  value       = module.edge.static_bucket_name
+}
