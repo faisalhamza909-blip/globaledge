@@ -24,3 +24,9 @@ variable "private_subnets" {
     "eu-north-1b" = "10.0.2.0/24"
   }
 }
+
+variable "alarm_email" {
+  description = "E-mail address that receives the alarm notifications"
+  type        = string
+  sensitive   = true
+}

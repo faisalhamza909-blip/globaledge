@@ -27,3 +27,8 @@ output "static_bucket_name" {
   description = "Private S3 bucket with static assets and the maintenance page"
   value       = module.edge.static_bucket_name
 }
+
+output "dashboard_url" {
+  description = "Console URL of the CloudWatch dashboard"
+  value       = module.monitoring.dashboard_url
+}

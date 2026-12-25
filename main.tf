@@ -50,3 +50,13 @@ module "edge" {
   alb_security_group_id = module.compute.alb_security_group_id
   site_dir              = "${path.root}/site"
 }
+
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  name                    = var.name
+  alarm_email             = var.alarm_email
+  alb_arn_suffix          = module.compute.alb_arn_suffix
+  target_group_arn_suffix = module.compute.target_group_arn_suffix
+  asg_name                = module.compute.asg_name
+}
