@@ -1,14 +1,12 @@
-# DEVIATIONS from the Phase 1 concept
+# Deviations from the concept
 
-Every change from the submitted Phase 1 PDF is recorded here: what changed, why, and the evidence.
+Changes compared to the submitted concept are listed here.
 
-_No deviations so far._
+No deviations so far.
 
-## Implementation details (not deviations, recorded for transparency)
+## Implementation details
 
-| Date | Detail | Reason |
-|---|---|---|
-| 2026-12-15 | Region is **eu-north-1 (Stockholm)**, not eu-central-1. Not a deviation: the Phase 1 PDF was updated to Stockholm before submission. | The AWS "Project" account's RegionFloor SCP only allows eu-north-1, us-east-1 and us-west-2; creating the state bucket in eu-central-1 failed with 403 AccessDenied. |
-| 2026-12-15 | State bucket name is `globaledge-tfstate-<random suffix>` (via `bucket_prefix`). | S3 names are globally unique; avoids putting the account ID in the public repo. |
-| 2026-12-15 | Backend settings are passed with `terraform init -backend-config=backend.hcl` (git-ignored; `backend.hcl.example` is committed). | Terraform does not allow variables in the `backend` block. Backend is still S3 with `use_lockfile = true`. |
-| 2026-12-15 | State bucket also has a "deny non-HTTPS" bucket policy and `prevent_destroy`. | Extra hardening at no cost; protects the state from accidental deletion. |
+- Region is eu-north-1 (Stockholm). The AWS account only allows a few regions and creating the state bucket in eu-central-1 failed with 403 AccessDenied, so the concept already used Stockholm when it was submitted.
+- The state bucket name gets a random suffix (bucket_prefix), because S3 names are global and the account ID should not be in a public repo.
+- Backend settings are passed with terraform init -backend-config=backend.hcl. That file is git-ignored, backend.hcl.example is committed. Terraform does not allow variables in the backend block.
+- The state bucket denies non-HTTPS requests and has prevent_destroy, so the state cannot be deleted by accident.
